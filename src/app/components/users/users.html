@@ -1,0 +1,156 @@
+ <div class="page-header">
+      <h1>User Management</h1>
+      <p>Hi, Welcome to User Management</p>
+    </div>
+
+    <div style="position: relative;">
+      <button class="add-users-btn" (click)="toggleDropdown()">
+        Add Users ▼
+      </button>
+      <div class="dropdown-menu" [class.active]="isDropdownOpen">
+        <div class="dropdown-item" (click)="addStaff()">Add Staff</div>
+        <div class="dropdown-item" (click)="addStudent()">Add Student</div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>Hostel Admin Count</h3>
+        <div class="stat-number">05</div>
+        <div class="stat-details">
+          <div class="stat-detail">
+            <span class="dot" style="background: #ffd700;"></span>
+            In-Active - 01
+          </div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <h3>Hostel Staff Count</h3>
+        <div class="stat-number">10</div>
+        <div class="stat-details">
+          <div class="stat-detail">
+            <span class="dot" style="background: #4caf50;"></span>
+            Active - 10
+          </div>
+          <div class="stat-detail">
+            <span class="dot" style="background: #ff6b6b;"></span>
+            In-Active - 00
+          </div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <h3>Hostel Students Count</h3>
+        <div class="stat-number">200</div>
+        <div class="stat-details">
+          <div class="stat-detail">
+            <span class="dot" style="background: #4caf50;"></span>
+            Active - 150
+          </div>
+          <div class="stat-detail">
+            <span class="dot" style="background: #ff6b6b;"></span>
+            In-Active - 50
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <div class="filter-dropdown">
+        <button class="filter-btn">Hostel Admins ▼</button>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <div class="filter-tabs">
+          <button 
+            *ngFor="let tab of filterTabs" 
+            class="tab" 
+            [class.active]="activeTab === tab"
+            (click)="setActiveTab(tab)"
+          >
+            {{ tab }}
+          </button>
+        </div>
+        <input type="search" class="search-input" placeholder="Search by Name, ID, Phone"  [(ngModel)]="searchText">
+      </div>
+    </div>
+<!-- User Cards Grid -->
+<div class="users-grid" *ngIf="!selectedUser">
+
+  <ng-container *ngIf="(actualUserData | filterUser: searchText) as filteredUsers">
+
+    <!-- Users exist -->
+    <div
+      class="user-card"
+      *ngFor="let user of filteredUsers"
+    >
+      <div class="user-badge">
+        {{ user.badge }}
+        <div
+          class="status-toggle"
+          [class.inactive]="!user.isActive"
+        ></div>
+      </div>
+
+      <div class="user-avatar">👤</div>
+      <div class="user-name">{{ user.name }}</div>
+      <div class="user-id">{{ user.id }}-123</div>
+      <div class="user-phone">+91-{{ user.phone }}</div>
+      <button class="view-profile-btn" (click)="shouldDisplayUser(user)">View Profile</button>
+    </div>
+
+    <!-- No Records -->
+    <div
+      class="no-records"
+      *ngIf="filteredUsers.length === 0 && searchText"
+    >
+      !!!! Opps No records found
+    </div>
+
+  </ng-container>
+
+
+
+</div>
+<!-- details of selected  card  -->
+
+  <div class="users-grid" *ngIf="selectedUser">
+
+
+  <div class="admin-details">
+      <button class="back-btn" (click)="goBack()">← Back</button>
+
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <img src="https://i.pravatar.cc/80" alt="Admin Photo" class="admin-photo" />
+        <h4 class="admin-name">{{selectedUser.name}}</h4>
+      </div>
+    <table class="admin-card-body">
+      <tr>
+        <td>Phon No</td>
+         <td>: +91-{{selectedUser.phone}}.   </td>
+      </tr>
+      <tr>
+        <td>Email Id  </td>
+         <td>: {{selectedUser.email}}.  </td>
+      </tr>
+      <tr>
+        <!-- Note Number of Hostel Assign  not present in Data -->
+        <td>Number Of Hostel Assign   </td>
+         <td>: {{selectedUser.website}}.  </td>
+      </tr>
+      <tr>
+      <!-- Note Name of Hostel Assign  not present in Data -->
+        <td>Name of Hostel Assign  </td>
+         <td>: {{selectedUser?.company?.bs}}.   </td>
+      </tr>
+      <tr>
+        <td>Parmanent Adderss   </td>
+         <td> : {{selectedUser?.address?.city}}  </td>
+      </tr>
+    </table>
+    <div class="admin-card-footer"> </div>
+    </div>
+  </div>
+
+</div>

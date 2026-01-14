@@ -1,0 +1,17 @@
+  <nav class="sidebar" [class.active]="isSidebarOpen" (click)="onSidebarClick($event)">
+      <div class="logo">
+        YOCO<br>
+        <span class="logo-subtitle">STATUS</span>
+      </div>
+     <div class="menu-items">
+      <a 
+        *ngFor="let item of menuItems" 
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="menu-item"
+      >
+        <span class="menu-icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+      </div>
+    </nav>
